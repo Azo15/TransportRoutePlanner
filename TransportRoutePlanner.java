@@ -5,9 +5,10 @@ public class TransportRoutePlanner {
     private static final String[] MAHALLELER = {"Merkez", "Sanayi", "Üniversite"};
     
     // Sentetik veri üretimi için rastgele sayı üretici
-    private static Random random = new Random();
+
     
     public static void main(String[] args) {
+        Random random = args.length == 0 ? new Random() : new Random(Long.parseLong(args[0]));
         double[][] kriterler = new double[3][5]; // 3 mahalle, 5 kriter
 
         
@@ -36,11 +37,17 @@ public class TransportRoutePlanner {
         double[][] agirliklar = new double[3][5];
         
         for (int j = 0; j < 5; j++) { // 5 kriter
+            // Maliyet ve çevresel etkide daha küçük değer tercih edilir.
+            double direction = (j == 2 || j == 3) ? -1 : 1;
+            double best = Double.NEGATIVE_INFINITY;
+            for (double[] mahalle : kriterler) {
+                best = Math.max(best, direction * mahalle[j]);
+            }
             double sumExp = 0;
             double[] expValues = new double[3];
             
             for (int i = 0; i < 3; i++) {
-                expValues[i] = Math.exp(kriterler[i][j]);
+                expValues[i] = Math.exp(direction * kriterler[i][j] - best);
                 sumExp += expValues[i];
             }
             

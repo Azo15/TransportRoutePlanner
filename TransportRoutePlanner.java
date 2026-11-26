@@ -8,6 +8,10 @@ public class TransportRoutePlanner {
 
     
     public static void main(String[] args) {
+        if (args.length != 0) {
+            System.setOut(new java.io.PrintStream(System.out, true, java.nio.charset.StandardCharsets.UTF_8));
+            java.util.Locale.setDefault(java.util.Locale.ROOT);
+        }
         Random random = args.length == 0 ? new Random() : new Random(Long.parseLong(args[0]));
         double[][] kriterler = new double[3][5]; // 3 mahalle, 5 kriter
 
